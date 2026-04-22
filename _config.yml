@@ -3,12 +3,13 @@
 ## Source: https://github.com/hexojs/hexo/
 
 # Site
-title: Hexo
-subtitle: ''
+title: Ace_1
+subtitle: '知道的愈多才知知道的愈少'
 description: ''
 keywords:
-author: John Doe
-language: en
+author: Ace_1
+avatar: /images/avatar.png
+language: zh-CN
 timezone: ''
 
 # URL
@@ -40,7 +41,7 @@ external_link:
   exclude: ''
 filename_case: 0
 render_drafts: false
-post_asset_folder: false
+post_asset_folder: true
 relative_link: false
 future: true
 syntax_highlighter: highlight.js
@@ -54,6 +55,10 @@ prismjs:
   preprocess: true
   line_number: true
   tab_replace: ''
+
+marked:
+  prependRoot: true
+  postAsset: true
 
 # Home page setting
 # path: Root path for your blogs index page. (default = '')
@@ -98,10 +103,25 @@ ignore:
 ## Themes: https://hexo.io/themes/
 theme: stellar
 
+inject:
+  head:
+    - |
+      <style>
+        .logo-wrap a.title .main {
+          line-height: 1.2;
+        }
+
+        .logo-wrap a.title .sub {
+          margin-top: 0.35rem;
+          font-size: 0.9rem;
+          line-height: 1.4;
+        }
+      </style>
+
 
 # Deployment
 ## Docs: https://hexo.io/docs/one-command-deployment
 deploy:
   type: ''
 
-root: /Ace_1.github.io/
+root: /
