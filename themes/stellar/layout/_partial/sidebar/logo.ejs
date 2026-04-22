@@ -20,9 +20,23 @@ if (page.logo) {
 }
 
 // logo.icon, logo.title, logo.subtitle, logo.url
+function resolveHref(url) {
+  if (!url) {
+    return url_for('/')
+  }
+  return url_for(url)
+}
+
+function resolveAsset(src) {
+  if (!src) {
+    return ''
+  }
+  return url_for(src.replace(/^\//, ''))
+}
+
 function layoutTitle(main, url, sub) {
   var el = ''
-  el += `<a class="title" href="${url || "/"}">`
+  el += `<a class="title" href="${resolveHref(url)}">`
   el += `<div class="main">${main}</div>`
   if (sub) {
     const arr = sub.split('|')
@@ -57,11 +71,11 @@ function layoutDiv() {
   if (logo.icon) {
     el += `<div class="icon"><img no-lazy class="icon" src="${md_text(logo.icon)}"></div>`
   } else if (md_text(logo.avatar)) {
-    el += `<a class="avatar" href="${url_for(md_link(logo.avatar) || '/')}">`
+    el += `<a class="avatar" href="${resolveHref(md_link(logo.avatar))}">`
     if (theme.style.animated_avatar.animate) {
       el += `<div class="bg" style="opacity:0;background-image:url(${theme.style.animated_avatar.background});"></div>`
     }
-    el += `<img no-lazy class="avatar" src="${md_text(logo.avatar)}">`
+    el += `<img no-lazy class="avatar" src="${resolveAsset(md_text(logo.avatar))}">`
     el += `</a>`
   }
   const main = md_text(logo.title)

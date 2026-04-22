@@ -33,8 +33,8 @@ structured_data:
 ######## Sidebar ########
 # 左上角显示的 logo 区域，包含图标、大标题、副标题
 logo:
-  avatar: '[/images/avatar.png](/)' # local avatar image linked to homepage
-  title: '[{config.title}](/)' # you can set html tag like: '[<img no-lazy height="32px" src="xxx"/>](/)'
+  avatar: '[/images/avatar.png](/)' # root-relative avatar and homepage link; Hexo will prepend root when needed
+  title: '[{config.title}](/)' # root-relative homepage link; Hexo will prepend root when needed
   subtitle: '{config.subtitle}' # '文字1 | 文字2' (鼠标放上去会切换到文字2)
 
 # 侧边栏主功能导航菜单

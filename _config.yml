@@ -14,7 +14,7 @@ timezone: ''
 
 # URL
 ## Set your site url here. For example, if you use GitHub Page, set url as 'https://username.github.io/project'
-url: https://gratefault.github.io
+url: https://gratefault.github.io/Ace_1.github.io
 permalink: :year/:month/:day/:title/
 permalink_defaults:
 pretty_urls:
@@ -124,4 +124,4 @@ inject:
 deploy:
   type: ''
 
-root: /
+root: /Ace_1.github.io/
